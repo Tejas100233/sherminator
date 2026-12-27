@@ -3,13 +3,24 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  skia-fastdraw:
-    runs-on: windows-latest
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install skia-python opencv-python numpy
-      - run: python -m unittest
+      - name: System libraries (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1
+      - run: pip install ./skia-fastdraw pillow matplotlib
+      - name: Test skia-fastdraw
+        run: python -m unittest
         working-directory: skia-fastdraw
+      - name: Test evidence-table
+        run: python -m unittest
+        working-directory: evidence-table

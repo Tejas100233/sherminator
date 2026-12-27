@@ -15,10 +15,10 @@ Measured with skia-python 144.1 at 1920x1080 on an Intel i5-7500 under Windows 1
 ## Install
 
 ```
-pip install skia-python opencv-python numpy
+pip install "https://github.com/Tejas100233/sherminator/archive/refs/heads/main.zip#subdirectory=skia-fastdraw"
 ```
 
-Then copy `skia_fastdraw.py` into your project, or run `pip install .` in this folder.
+Or copy `skia_fastdraw.py` into your project.
 
 ## Use
 

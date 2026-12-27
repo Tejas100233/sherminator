@@ -49,7 +49,7 @@ The code was written with [Claude Code](https://claude.com/claude-code) while ma
 
 - Run `benchmark.py` and share your numbers in an issue.
 - Report anything that breaks, with your system and Python version.
-- Pull requests are welcome. Please run `python -m unittest` in `skia-fastdraw` first.
+- Pull requests are welcome. See [CONTRIBUTING](CONTRIBUTING.md).
 
 ## Licence
 
